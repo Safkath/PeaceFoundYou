@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17271d">
+  <meta name="description" content="A quiet shared garden for anonymous thoughts, letters, and little things planted with care.">
+  <title>The Growing Garden — Peace Found You</title>
+  <link rel="stylesheet" href="garden.css">
+  <script src="garden.js" defer></script>
+</head>
+<body>
+  <div class="garden-page">
+    <header class="garden-header">
+      <a class="back-link" href="index.html">← Peace Found You</a>
+      <nav class="garden-nav" aria-label="Garden sections">
+        <button class="nav-button active" id="forestButton" type="button" aria-pressed="true">The forest</button>
+        <button class="nav-button" id="galleryButton" type="button" aria-pressed="false">Whispers Among the Leaves</button>
+        <button class="nav-button write-nav" id="writeButton" type="button">Leave a letter</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="garden-welcome" aria-labelledby="gardenTitle">
+        <div class="welcome-copy">
+          <p class="eyebrow">A little world that grows together</p>
+          <h1 id="gardenTitle">The Growing Garden</h1>
+          <p class="garden-motto">Some thoughts need words. Some words need somewhere to grow.</p>
+          <p class="welcome-note">There's no rush here. Wander a little, leave a thought, or simply exist.</p>
+        </div>
+        <div class="welcome-tree" aria-hidden="true">
+          <span class="welcome-star">✦</span>
+          <span class="welcome-crown">🌳</span>
+          <span class="welcome-face">•ᴗ•</span>
+          <span class="welcome-roots">╱╲</span>
+        </div>
+      </section>
+
+      <section class="garden-view" id="forestView" aria-labelledby="forestHeading">
+        <div class="section-heading forest-heading">
+          <div>
+            <p class="eyebrow">Take the path at your own pace</p>
+            <h2 id="forestHeading">A forest made of little beginnings</h2>
+            <p class="section-subtitle"><span id="plantCount">A quiet place</span> · Each plant grows with the passing days.</p>
+          </div>
+          <div class="forest-tools">
+            <label class="filter-label">Wander among
+              <select id="plantFilter" aria-label="Filter plants by type">
+                <option value="all">All plants</option>
+                <option value="seed">Seeds</option>
+                <option value="flower">Flowers</option>
+                <option value="sapling">Saplings</option>
+                <option value="tree">Trees</option>
+                <option value="clover">Clovers</option>
+              </select>
+            </label>
+            <button class="soft-button" id="plantAloneButton" type="button">Plant something here</button>
+          </div>
+        </div>
+
+        <div class="forest-scene" id="forestScene" aria-label="Shared garden forest">
+          <div class="sun-haze" aria-hidden="true"></div>
+          <div class="distant-hills" aria-hidden="true"></div>
+          <div class="woodland-layer woodland-back" aria-hidden="true">
+            <span class="woodland-tree tree-left"></span>
+            <span class="woodland-tree tree-center"></span>
+            <span class="woodland-tree tree-right"></span>
+          </div>
+          <div class="woodland-layer woodland-mid" aria-hidden="true">
+            <span class="woodland-bush bush-left"></span>
+            <span class="woodland-bush bush-center"></span>
+            <span class="woodland-bush bush-right"></span>
+            <span class="woodland-fern fern-left"></span>
+            <span class="woodland-fern fern-right"></span>
+            <span class="woodland-stone stone-left"></span>
+            <span class="woodland-stone stone-right"></span>
+          </div>
+          <div class="woodland-layer woodland-front" aria-hidden="true">
+            <span class="woodland-bush foreground-bush bush-far-left"></span>
+            <span class="woodland-bush foreground-bush bush-far-right"></span>
+            <span class="woodland-fern fern-front-left"></span>
+            <span class="woodland-fern fern-front-right"></span>
+            <span class="woodland-mushrooms mushrooms-left"></span>
+            <span class="woodland-mushrooms mushrooms-right"></span>
+            <span class="woodland-clover clover-patch-left"></span>
+            <span class="woodland-clover clover-patch-right"></span>
+          </div>
+          <span class="scene-firefly firefly-one" aria-hidden="true"></span>
+          <span class="scene-firefly firefly-two" aria-hidden="true"></span>
+          <span class="scene-firefly firefly-three" aria-hidden="true"></span>
+          <span class="scene-firefly firefly-four" aria-hidden="true"></span>
+          <span class="scene-bird bird-one" aria-hidden="true"></span>
+          <span class="scene-bird bird-two" aria-hidden="true"></span>
+          <div class="forest-ground" aria-hidden="true"></div>
+          <div class="forest-plants" id="forestPlants"></div>
+          <p class="forest-empty" id="forestEmpty" hidden>This path is still waiting for its first planting. Little things take time.</p>
+          <div class="scene-loading" id="forestLoading" role="status" hidden>Listening for the garden…</div>
+        </div>
+
+        <aside class="plant-detail" id="plantDetail" aria-live="polite" hidden>
+          <div class="detail-illustration" id="detailIllustration" aria-hidden="true"></div>
+          <div class="detail-copy">
+            <p class="eyebrow">A small thing, here to stay</p>
+            <h3 id="detailTitle"></h3>
+            <p id="detailText"></p>
+            <p class="detail-letter" id="detailLetter"></p>
+          </div>
+          <div class="detail-actions">
+            <button class="soft-button" id="readPlantLetter" type="button" hidden>Read its letter</button>
+            <button class="quiet-button" id="closePlantDetail" type="button">Close</button>
+          </div>
+        </aside>
+        <div class="explore-row">
+          <p>Every plant began with a thought someone chose to share.</p>
+          <button class="quiet-button" id="previousPathButton" type="button" hidden>← Earlier part of the path</button>
+          <button class="soft-button" id="loadMoreButton" type="button" hidden>Follow the path a little farther →</button>
+        </div>
+      </section>
+
+      <section class="garden-view gallery-view" id="galleryView" aria-labelledby="galleryHeading" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Read only when you choose</p>
+            <h2 id="galleryHeading">Whispers Among the Leaves</h2>
+            <p class="section-subtitle">Some thoughts deserve to be heard.</p>
+          </div>
+          <div class="gallery-tools">
+            <label class="filter-label">Arrange letters
+              <select id="gallerySort" aria-label="Sort shared letters">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </label>
+            <button class="soft-button" id="galleryWriteButton" type="button">Leave a letter</button>
+          </div>
+        </div>
+        <div class="letter-gallery" id="letterGallery" aria-live="polite"></div>
+        <p class="gallery-empty" id="galleryEmpty" hidden>No letters have been shared here yet. The garden is happy to wait.</p>
+        <div class="gallery-pagination">
+          <button class="soft-button" id="galleryMoreButton" type="button" hidden>Read a little more</button>
+        </div>
+      </section>
+
+      <section class="keeper-entry" aria-label="Garden moderation">
+        <p>Letters stay private until a garden keeper reviews them.</p>
+        <button class="quiet-button" id="keeperToggle" type="button" aria-expanded="false" aria-controls="keeperPanel">Garden keeper</button>
+        <form class="keeper-panel" id="keeperPanel" hidden>
+          <label for="keeperSecret">Keeper key</label>
+          <input id="keeperSecret" type="password" autocomplete="off" required>
+          <button class="soft-button" type="submit">Open private review path</button>
+          <div id="reviewQueue" class="review-queue" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="garden-footer">
+      <p>Anonymous to other visitors. The hosting and database providers may process technical data for security and operation.</p>
+      <p>Thank you for being gentle with this little place.</p>
+    </footer>
+  </div>
+
+  <dialog class="garden-dialog" id="composerDialog" aria-labelledby="composerTitle">
+    <form class="paper-form" id="letterForm">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close letter form">×</button>
+      <p class="eyebrow">Let the words arrive in their own time</p>
+      <h2 id="composerTitle">A letter for the garden</h2>
+      <label class="sr-only" for="letterText">Your anonymous letter</label>
+      <textarea id="letterText" name="letter" maxlength="2000" required placeholder="Take your time. There's no rush..."></textarea>
+      <fieldset class="plant-choices">
+        <legend>Would you like to plant something? <span>Optional</span></legend>
+        <label class="plant-choice"><input type="radio" name="plantType" value=""><span aria-hidden="true">🍃</span><span>Nothing for now</span></label>
+        <label class="plant-choice"><input type="radio" name="plantType" value="seed"><span aria-hidden="true">🌱</span><span>Seed</span></label>
+        <label class="plant-choice"><input type="radio" name="plantType" value="flower"><span aria-hidden="true">🌼</span><span>Flower</span></label>
+        <label class="plant-choice"><input type="radio" name="plantType" value="sapling"><span aria-hidden="true">🌿</span><span>Sapling</span></label>
+        <label class="plant-choice"><input type="radio" name="plantType" value="tree"><span aria-hidden="true">🌳</span><span>Tree</span></label>
+        <label class="plant-choice"><input type="radio" name="plantType" value="clover"><span aria-hidden="true">🍀</span><span>Clover</span></label>
+      </fieldset>
+      <label class="visibility-choice"><input id="letterPublic" type="checkbox"> If approved, let this letter be read in Whispers Among the Leaves.</label>
+      <p class="privacy-note">Letters are anonymous to other visitors. Please leave out names, contact details, addresses, links, or anything you would not want shared publicly. Every letter stays private until reviewed by a garden keeper.</p>
+      <p class="form-status" id="letterStatus" role="status" aria-live="polite"></p>
+      <button class="primary-button" id="submitLetter" type="submit">Leave it in the garden</button>
+    </form>
+  </dialog>
+
+  <dialog class="garden-dialog plant-dialog" id="plantDialog" aria-labelledby="plantDialogTitle">
+    <form class="paper-form" id="plantForm">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close planting form">×</button>
+      <p class="eyebrow">A small beginning, just for the garden</p>
+      <h2 id="plantDialogTitle">Plant something here</h2>
+      <p class="privacy-note">You can plant quietly without writing a letter. Your plant becomes part of the shared woodland.</p>
+      <fieldset class="plant-choices">
+        <legend>Choose what you'd like to plant</legend>
+        <label class="plant-choice"><input type="radio" name="gardenPlant" value="seed" required><span aria-hidden="true">🌱</span><span>Seed</span></label>
+        <label class="plant-choice"><input type="radio" name="gardenPlant" value="flower"><span aria-hidden="true">🌼</span><span>Flower</span></label>
+        <label class="plant-choice"><input type="radio" name="gardenPlant" value="sapling"><span aria-hidden="true">🌿</span><span>Sapling</span></label>
+        <label class="plant-choice"><input type="radio" name="gardenPlant" value="tree"><span aria-hidden="true">🌳</span><span>Tree</span></label>
+        <label class="plant-choice"><input type="radio" name="gardenPlant" value="clover"><span aria-hidden="true">🍀</span><span>Clover</span></label>
+      </fieldset>
+      <p class="form-status" id="plantStatus" role="status" aria-live="polite"></p>
+      <button class="primary-button" id="submitPlant" type="submit">Plant it here</button>
+    </form>
+  </dialog>
+
+  <dialog class="garden-dialog reader-dialog" id="readerDialog" aria-labelledby="readerTitle">
+    <div class="reader-paper">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close letter">×</button>
+      <p class="eyebrow">A whisper among the leaves</p>
+      <h2 id="readerTitle">A letter for the garden</h2>
+      <p class="reader-date" id="readerDate"></p>
+      <div class="reader-letter" id="readerLetter"></div>
+      <p class="reader-plant" id="readerPlant"></p>
+      <p class="reader-message" id="readerMessage" hidden></p>
+      <button class="soft-button" id="visitPlantButton" type="button" hidden>Visit its plant 🌱</button>
+      <fieldset class="plant-choices inspired-choices">
+        <legend>Plant something for this thought</legend>
+        <label class="plant-choice"><input type="radio" name="inspiredPlant" value="seed" checked><span aria-hidden="true">🌱</span><span>Seed</span></label>
+        <label class="plant-choice"><input type="radio" name="inspiredPlant" value="flower"><span aria-hidden="true">🌼</span><span>Flower</span></label>
+        <label class="plant-choice"><input type="radio" name="inspiredPlant" value="sapling"><span aria-hidden="true">🌿</span><span>Sapling</span></label>
+        <label class="plant-choice"><input type="radio" name="inspiredPlant" value="tree"><span aria-hidden="true">🌳</span><span>Tree</span></label>
+        <label class="plant-choice"><input type="radio" name="inspiredPlant" value="clover"><span aria-hidden="true">🍀</span><span>Clover</span></label>
+      </fieldset>
+      <button class="primary-button" id="inspiredPlantButton" type="button">Plant something for this thought</button>
+      <p class="form-status" id="inspiredStatus" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <div class="garden-toast" id="gardenToast" role="status" aria-live="polite"></div>
+</body>
+</html>
