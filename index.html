@@ -250,6 +250,53 @@
     .vibe-button:disabled { opacity: .48; cursor: wait; }
     .vibe-button svg { width: 14px; height: 14px; }
 
+    .garden-invitation {
+      position: relative;
+      display: grid;
+      min-height: 132px;
+      align-content: center;
+      gap: 4px;
+      margin: 0 0 18px;
+      overflow: hidden;
+      padding: 15px 20px;
+      border: 1px solid rgba(164, 180, 146, .2);
+      border-radius: 12px;
+      background:
+        radial-gradient(ellipse at 75% 4%, rgba(166, 181, 139, .1), transparent 38%),
+        linear-gradient(125deg, rgba(31, 45, 37, .88), rgba(17, 28, 23, .9) 58%, rgba(38, 48, 37, .86));
+      box-shadow: inset 0 0 40px rgba(165, 184, 130, .035), 0 12px 30px rgba(0, 0, 0, .2);
+      color: #e6e9dc;
+      text-decoration: none;
+      isolation: isolate;
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+
+    .garden-invitation::before,
+    .garden-invitation::after {
+      position: absolute;
+      z-index: -1;
+      width: 150px;
+      height: 82px;
+      border: 1px solid rgba(172, 192, 149, .22);
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, rgba(124, 151, 105, .19), rgba(53, 87, 62, .025));
+      content: "";
+      transform: rotate(-24deg);
+      animation: garden-leaf-sway 7s ease-in-out infinite alternate;
+    }
+
+    .garden-invitation::before { top: -34px; right: 7%; }
+    .garden-invitation::after { top: 18px; right: 22%; width: 110px; height: 62px; animation-delay: -3s; }
+    .garden-invitation:hover { transform: translateY(-1px); border-color: rgba(175, 197, 149, .4); box-shadow: 0 16px 34px rgba(0, 0, 0, .28), 0 0 20px rgba(137, 163, 115, .08); }
+    .garden-invitation:focus-visible { outline: 2px solid #d5e8ad; outline-offset: 4px; }
+    .garden-entrance-top { display: flex; align-items: center; gap: 9px; }
+    .garden-entrance-mascot { font-size: 31px; filter: drop-shadow(0 5px 10px rgba(0, 0, 0, .34)) saturate(.55); animation: garden-mascot-sway 7s ease-in-out infinite alternate; }
+    .garden-entrance-title { margin: 0; color: #e7ebdf; font-family: Georgia, "Times New Roman", serif; font-size: clamp(20px, 2.3vw, 24px); font-weight: 400; letter-spacing: -.025em; }
+    .garden-entrance-copy { max-width: 640px; margin: 0; color: rgba(228, 233, 220, .69); font-size: 11px; line-height: 1.5; }
+    .garden-entrance-link { margin: 2px 0 0; color: #d3ca9f; font-size: 11px; letter-spacing: .04em; }
+    @keyframes garden-leaf-sway { to { transform: rotate(-14deg) translateY(5px); } }
+    @keyframes garden-mascot-sway { to { transform: rotate(5deg) translateY(-3px); } }
+
     .video-card {
       position: relative;
       aspect-ratio: 9 / 16;
@@ -703,6 +750,9 @@
       .menu-controls { gap: 6px; }
       .menu-button { min-height: 35px; padding: 0 10px; font-size: 10px; }
       main { width: min(100% - 24px, 650px); padding-top: 14px; }
+      .garden-invitation { min-height: 122px; margin-bottom: 14px; padding: 13px 15px; }
+      .garden-entrance-mascot { font-size: 27px; }
+      .garden-entrance-copy { max-width: 85%; font-size: 10px; }
       .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
       .video-card { border-radius: 6px; }
       .card-footer { right: 6px; bottom: 6px; left: 6px; }
@@ -795,6 +845,14 @@
         Surprise me
       </button>
     </section>
+    <a class="garden-invitation" href="garden.html" aria-label="Enter The Growing Garden">
+      <div class="garden-entrance-top">
+        <span class="garden-entrance-mascot" aria-hidden="true">🌳</span>
+        <h2 class="garden-entrance-title">The Growing Garden</h2>
+      </div>
+      <p class="garden-entrance-copy">Write your thoughts without rushing. Just exist and be anonymous.</p>
+      <p class="garden-entrance-link">Enter the garden →</p>
+    </a>
     <section class="video-grid" id="videoGrid" aria-label="Video collection" aria-live="polite"></section>
   </main>
 
