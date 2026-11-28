@@ -24,6 +24,9 @@ function contentHash(filename) {
 await rm(output, { recursive: true, force: true });
 await mkdir(path.join(output, "video"), { recursive: true });
 await cp(path.join(root, "index.html"), path.join(output, "index.html"));
+for (const pageAsset of ["garden.html", "garden.css", "garden.js"]) {
+  await cp(path.join(root, pageAsset), path.join(output, pageAsset));
+}
 
 for (const asset of assets) {
   const source = path.join(root, asset);
