@@ -319,7 +319,7 @@
     .card-shade {
       position: absolute;
       z-index: 4;
-      inset: 35% 0 0;
+      inset: 20% 0 0;
       background: linear-gradient(transparent, rgba(5, 4, 3, .82));
       pointer-events: none;
     }
@@ -356,17 +356,19 @@
       bottom: 10px;
       left: 10px;
       display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
       text-shadow: 0 1px 5px #000;
       pointer-events: none;
     }
 
-    .card-meta { display: grid; gap: 5px; min-width: 0; margin-left: auto; justify-items: end; text-align: right; }
-    .video-name { overflow: hidden; color: #f8eddd; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .card-meta { display: grid; gap: 5px; min-width: 0; justify-items: start; text-align: left; }
+    .video-name { display: block; color: #f8eddd; font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; }
     .comment-count { display: inline-flex; align-items: center; gap: 5px; color: rgba(250, 239, 222, .8); font-size: 11px; }
     .duration {
+      order: -1;
+      align-self: flex-start;
       padding: 4px 7px;
       border: 1px solid rgba(248, 220, 178, .18);
       border-radius: 5px;
@@ -784,7 +786,7 @@
     <section class="vibe-invitation" aria-label="Random video">
       <div class="vibe-copy">
         <h2 class="vibe-title">Vanish into the vibe</h2>
-        <p class="vibe-caption">Let a quiet moment find you. Choose a video at random and settle in. It`s meant to make you feel better than when you came in, not to make you doomscroll</p>
+        <p class="vibe-caption">Let a quiet moment find you. Choose a video at random and settle in.</p>
       </div>
       <button class="vibe-button" id="randomVideoButton" type="button" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
