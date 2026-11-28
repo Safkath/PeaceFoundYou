@@ -1,1 +1,1 @@
-export { videoNumbers } from "../lib/video-manifest.js";
+export const videoNumbers = [4, 3, 2, 1];
