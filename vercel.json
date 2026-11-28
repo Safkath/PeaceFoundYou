@@ -6,6 +6,9 @@
   "functions": {
     "api/comments.js": {
       "maxDuration": 30
+    },
+    "api/garden.js": {
+      "maxDuration": 30
     }
   },
   "rewrites": [
