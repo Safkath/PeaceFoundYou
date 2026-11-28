@@ -1,6 +1,5 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { Pool } from "@neondatabase/serverless";
-import { videos } from "./video-manifest.js";
 
 const MAX_BODY_BYTES = 4096;
 const MAX_COMMENTS_PER_VIDEO = 250;
@@ -9,7 +8,6 @@ const MAX_VOTES_PER_COMMENT = 500;
 const MAX_TOTAL_VOTES = 25000;
 const VIDEO_ID_PATTERN = /^video([1-9][0-9]{0,2})$/;
 const COMMENT_ID_PATTERN = /^[a-f0-9]{24}$/;
-const VALID_VIDEO_IDS = new Set(videos.map((video) => `video${video.number}`));
 
 let pool;
 let schemaPromise;
@@ -133,7 +131,7 @@ function assertSameOrigin(req) {
 function validateVideoId(value) {
   if (typeof value !== "string") return false;
   const match = value.match(VIDEO_ID_PATTERN);
-  return Boolean(match && Number(match[1]) <= 500 && VALID_VIDEO_IDS.has(value));
+  return Boolean(match && Number(match[1]) <= 500);
 }
 
 function cleanText(value, maxLength, label) {
@@ -259,7 +257,10 @@ function checkJsonContentType(req) {
 }
 
 async function handleGet(req, res) {
-  const videoId = typeof req.query?.video === "string" ? req.query.video : "";
+  const queryVideo = req.query?.video;
+  const videoId = typeof queryVideo === "string"
+    ? queryVideo
+    : new URL(req.url || "/", "http://localhost").searchParams.get("video") || "";
   if (!validateVideoId(videoId)) return sendError(res, 400, "A valid video id is required.");
   const visitorHash = visitorIdentity(req, res);
   await ensureSchema();
